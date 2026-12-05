@@ -1,5 +1,5 @@
 """
-Health endpoint — this is the Phase 0 exit-gate round-trip
+Health endpoint - this is the Phase 0 exit-gate round-trip
 (Master Build §25 Phase 0 hard exit gate): frontend -> backend -> DB
 -> response.
 

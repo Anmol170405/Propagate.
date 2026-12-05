@@ -1,5 +1,5 @@
 """
-LLM provider abstraction — Architecture.md §3: "kept behind an
+LLM provider abstraction - Architecture.md §3: "kept behind an
 adapter/service layer so it's swappable." Justified per Rules.md
 §3.1's own worked example (the LLM Adapter is explicitly named there
 as the case where provider abstraction earns its keep).
@@ -25,13 +25,13 @@ class LLMProvider(Protocol):
 
 class NoAPIKeyConfiguredProvider:
     """Used when explicitly tested or when GEMINI_API_KEY is unset and no
-    research-grounded generator is selected — fails loudly and
+    research-grounded generator is selected - fails loudly and
     immediately rather than silently returning a fabricated
     explanation (Rules.md §1 Rule 2)."""
 
     def generate(self, evidence: EvidencePayload, *, schema_json: dict) -> ProviderResponse:
         raise RuntimeError(
-            "No GEMINI_API_KEY configured — cannot generate a real explanation. "
+            "No GEMINI_API_KEY configured - cannot generate a real explanation. "
             "Refusing to fabricate one."
         )
 

@@ -1,4 +1,4 @@
-"""Explanation reuse policy — Architecture.md §6.4: cached and reused
+"""Explanation reuse policy - Architecture.md §6.4: cached and reused
 unless the underlying model/evidence version changed."""
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 """
-Phase 5 Analysis Orchestration tests — Phases.md's own exit gate,
+Phase 5 Analysis Orchestration tests - Phases.md's own exit gate,
 verbatim: "submitting the same article twice (once as pasted text,
 once by URL) produces one analyses row and two private
 analysis_references; submitting it a third time after bumping
@@ -301,7 +301,7 @@ def test_completed_analyses_do_not_count_toward_concurrent_limit(client, db_sess
     get_settings.cache_clear()
 
 
-# --- Phase 9: explanation retry (PRD §5's "explanation unavailable — retry" state) ---
+# --- Phase 9: explanation retry (PRD §5's "explanation unavailable - retry" state) ---
 
 
 def _complete_analysis_with_explanation_status(db_session, client, ref_id, status_value):

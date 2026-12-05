@@ -1,10 +1,10 @@
 """
 Auth request/response schemas.
 
-Rules.md §3.2: Pydantic models for every API request/response body —
+Rules.md §3.2: Pydantic models for every API request/response body -
 not optional glue code.
 
-PRD Batch B: signup collects ONLY email, display name, password — no
+PRD Batch B: signup collects ONLY email, display name, password - no
 institutional fields, no user-chosen role. Enforced here by simply
 not exposing any other field on SignupRequest, so there is no
 possible request shape that could smuggle a role/institution through.

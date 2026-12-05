@@ -5,7 +5,7 @@ test_explanation_response_has_no_verdict_or_score_fields and
 test_llm_adapter_module_has_no_path_to_write_verdict_or_raw_score are
 the Rules.md §1 Rule #5 exit-gate tests: "LLM Adapter code must be
 structurally incapable of writing to analyses.verdict or
-analyses.raw_score." This is proven two ways — the schema itself
+analyses.raw_score." This is proven two ways - the schema itself
 cannot carry those fields, and the module's own source has no
 reference to either attribute name anywhere.
 """
@@ -38,7 +38,7 @@ def _evidence(**overrides):
 
 
 def test_explanation_response_has_no_verdict_or_score_fields():
-    """The schema itself cannot carry a verdict or score — there is no
+    """The schema itself cannot carry a verdict or score - there is no
     field to even accidentally populate."""
     field_names = set(ExplanationResponse.model_fields.keys())
     assert "verdict" not in field_names
@@ -75,7 +75,7 @@ def test_llm_adapter_module_has_no_path_to_write_verdict_or_raw_score():
 
 def test_generate_explanation_return_type_is_explanation_response_only():
     """The adapter's only public entry point can only ever return
-    (ExplanationResponse, tokens_used) or raise — no other return path
+    (ExplanationResponse, tokens_used) or raise - no other return path
     exists, and the tuple's first element is never anything but a real
     ExplanationResponse."""
     sig = inspect.signature(generate_explanation)
@@ -118,7 +118,7 @@ def test_generate_explanation_raises_clear_error_with_no_api_key():
 
 
 class _FakeProvider:
-    """Returns a scripted sequence of raw JSON strings, one per call —
+    """Returns a scripted sequence of raw JSON strings, one per call -
     used to prove the regeneration loop actually retries on a bad
     response rather than accepting the first one unconditionally.
     Wrapped in ProviderResponse (tokens_used=0) to match the real

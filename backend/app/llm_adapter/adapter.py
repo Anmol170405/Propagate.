@@ -1,9 +1,9 @@
 """
-Top-level LLM Adapter — Architecture.md §5/§6.4.
+Top-level LLM Adapter - Architecture.md §5/§6.4.
 
 Structural boundary enforced here, not just by convention (Rules.md
 §1 Rule 5): this module has no parameter, return path, or side
-channel that could write to analyses.verdict or analyses.raw_score —
+channel that could write to analyses.verdict or analyses.raw_score -
 it only ever returns an ExplanationResponse, and pipeline.py's own
 _run_explanation only ever assigns that to analyses.explanation.
 """
@@ -46,7 +46,7 @@ def _get_provider() -> LLMProvider:
 
 def _check_grounded(response: ExplanationResponse, evidence: EvidencePayload) -> None:
     """Minimal grounding check: every claim about data availability
-    must match what the evidence payload actually says — catches the
+    must match what the evidence payload actually says - catches the
     most direct kind of fabrication (claiming propagation evidence
     exists when it doesn't), not a full faithfulness study."""
     text = (response.summary + " ".join(response.supporting_signals)).lower()

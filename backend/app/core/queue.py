@@ -1,4 +1,4 @@
-"""RQ Queue wiring — analysis and explanation kept separate so a slow
+"""RQ Queue wiring - analysis and explanation kept separate so a slow
 or failed explanation job never blocks analysis throughput."""
 from __future__ import annotations
 

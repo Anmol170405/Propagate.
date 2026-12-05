@@ -3,7 +3,7 @@ Domain exceptions for the Shared Preprocessing module.
 
 Kept separate from FastAPI's HTTPException, same reasoning as
 auth/exceptions.py: this module has no HTTP layer of its own in
-Phase 2 (no submission endpoint yet — Analysis Orchestration will be
+Phase 2 (no submission endpoint yet - Analysis Orchestration will be
 the caller in a later phase and is responsible for mapping these to
 whatever response it returns).
 """
@@ -19,7 +19,7 @@ class ExtractionFailed(PreprocessingError):
 
 
 class ExtractedContentTooLarge(PreprocessingError):
-    """Extracted text exceeded PREPROCESSING_MAX_EXTRACTED_TEXT_CHARS —
+    """Extracted text exceeded PREPROCESSING_MAX_EXTRACTED_TEXT_CHARS -
     decompression-bomb guard (PRD §Security)."""
 
 
@@ -64,5 +64,5 @@ class FileTooLarge(PreprocessingError):
 
 class MalformedFile(PreprocessingError):
     """File failed structural validation (bad magic bytes, invalid
-    encoding, unparseable PDF structure, etc.) — raised before or
+    encoding, unparseable PDF structure, etc.) - raised before or
     during parsing, never silently swallowed (Rules.md §3.2)."""

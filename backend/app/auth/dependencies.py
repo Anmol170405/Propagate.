@@ -2,7 +2,7 @@
 FastAPI-facing auth dependencies.
 
 This is the one place that's allowed to know both about FastAPI
-(Request/HTTPException) and about app.auth.service — kept separate
+(Request/HTTPException) and about app.auth.service - kept separate
 from service.py itself so service.py stays framework-agnostic
 (Rules.md §3.1).
 """

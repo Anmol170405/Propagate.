@@ -7,7 +7,7 @@
  *   - app/analysis_orchestration/schemas.py (Submit/Status/Result/History/Search)
  *   - app/api/v1/analyses.py, history.py, search.py, admin.py, research.py
  *
- * Sessions are cookie-based (HttpOnly, Secure, SameSite=lax) — the frontend
+ * Sessions are cookie-based (HttpOnly, Secure, SameSite=lax) - the frontend
  * never stores a token itself. Every request therefore uses
  * `credentials: "include"`, and the API base must be an origin the backend's
  * CORS_ALLOWED_ORIGINS list actually contains (see .env / core/config.py).
@@ -67,7 +67,7 @@ export async function fetchHealth() {
 // ------------------------------------------------------------------ auth --
 // POST /api/v1/auth/signup  -> { message }  (201; enumeration-safe: same
 // message whether or not the email already existed. NOTE: the real backend
-// has no email-verification step — an account is usable immediately after
+// has no email-verification step - an account is usable immediately after
 // signup. There is no corresponding endpoint for the Stitch "verify email"
 // screen; do not call one.)
 export function signup({ email, display_name, password }) {
@@ -181,7 +181,7 @@ export function search(query) {
 }
 
 // ------------------------------------------------------------------ admin --
-// RBAC-gated (admin/research role only) — call only after auth/me confirms role.
+// RBAC-gated (admin/research role only) - call only after auth/me confirms role.
 export function getModelStatus() {
   return requestJson("/api/v1/admin/model-status");
 }

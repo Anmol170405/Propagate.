@@ -1,4 +1,4 @@
-# PROPAGATE — MASTER BUILD SPECIFICATION
+# PROPAGATE - MASTER BUILD SPECIFICATION
 
 > **Release candidate after final consolidation audit.**
 >
@@ -38,31 +38,31 @@ The implementation agent is not the architect.
 
 The following hierarchy governs interpretation:
 
-## 1.1 Product truth — PRD
+## 1.1 Product truth - PRD
 
 `PRD.md` defines **what Propagate must do**: product scope, users, functional requirements, non-functional requirements, research-facing constraints, and non-goals.
 
 The PRD is approved.
 
-## 1.2 System truth — Architecture
+## 1.2 System truth - Architecture
 
 `Architecture.md` defines **how the approved product is structured**: modules, technology choices, database shape, API design, cross-cutting mechanisms, frontend architecture, security implementation, research environment, testing architecture, and deployment topology.
 
 Architecture is approved.
 
-## 1.3 Implementation discipline — Rules
+## 1.3 Implementation discipline - Rules
 
 `Rules.md` defines **how code is allowed to be written**. It does not introduce product or architectural decisions.
 
 Where Rules appears to introduce a new product or architecture decision, treat that as a conflict requiring review rather than as an automatic requirement.
 
-## 1.4 Execution control — Phases
+## 1.4 Execution control - Phases
 
 `Phases.md` defines **when and in what sequence the system is implemented**, including explicit exit gates.
 
 No phase is complete merely because its code exists. Its exit gate must pass.
 
-## 1.5 Visual/UX reference — Stitch
+## 1.5 Visual/UX reference - Stitch
 
 Stitch defines **visual and experiential reference**, not product authority, architecture, schema, API behavior, or implementation source.
 
@@ -103,7 +103,7 @@ If this document contains an accidental conflict with an approved source documen
 
 ## 2.1 Product
 
-**Propagate — Dual-Layer GNN Fake News Detection Research Demonstration Platform**
+**Propagate - Dual-Layer GNN Fake News Detection Research Demonstration Platform**
 
 ## 2.2 Product identities
 
@@ -120,7 +120,7 @@ Propagate is an inference and demonstration platform, not a research experiment-
 
 ---
 
-# 3. STITCH IS FROZEN — HARD PROHIBITION
+# 3. STITCH IS FROZEN - HARD PROHIBITION
 
 The Stitch package is frozen.
 
@@ -337,7 +337,7 @@ Legitimately shared computational resources survive deletion without user-identi
 
 ---
 
-# 5. NON-GOALS — DO NOT BUILD
+# 5. NON-GOALS - DO NOT BUILD
 
 The following are explicitly outside v1:
 
@@ -506,7 +506,7 @@ Tokens are short-lived and single-use.
 
 Binding conceptual fields:
 
-- `id` — UUID primary key
+- `id` - UUID primary key
 - `content_hash`
 - `input_type`
 - `source_url`
@@ -881,7 +881,7 @@ SSE is a future option and is not built now.
 - `POST /api/v1/analyses`
 - `GET /api/v1/analyses/{ref_id}/status`
 - `GET /api/v1/analyses/{ref_id}`
-- `DELETE /api/v1/analyses/{ref_id}` — SHOULD support cancellation while processing
+- `DELETE /api/v1/analyses/{ref_id}` - SHOULD support cancellation while processing
 
 Submission returns `202 Accepted` with an analysis reference and pending status.
 
@@ -1186,7 +1186,7 @@ A checkpoint does not become production-eligible until required ML integrity tes
 
 The implementation is phase-gated.
 
-## Phase 0 — Foundations
+## Phase 0 - Foundations
 
 Build:
 
@@ -1213,7 +1213,7 @@ Stop.
 
 ---
 
-## Phase 1 — Authentication & Accounts
+## Phase 1 - Authentication & Accounts
 
 Build:
 
@@ -1242,7 +1242,7 @@ Stop.
 
 ---
 
-## Phase 2 — Shared Preprocessing
+## Phase 2 - Shared Preprocessing
 
 Build:
 
@@ -1274,7 +1274,7 @@ Stop.
 
 ---
 
-## Phase 3 — Research Pipeline
+## Phase 3 - Research Pipeline
 
 Build:
 
@@ -1311,7 +1311,7 @@ Stop.
 
 ---
 
-## Phase 4 — ML Inference & Graph Processing
+## Phase 4 - ML Inference & Graph Processing
 
 Build:
 
@@ -1329,7 +1329,7 @@ Stop.
 
 ---
 
-## Phase 5 — Analysis Orchestration
+## Phase 5 - Analysis Orchestration
 
 Build:
 
@@ -1363,7 +1363,7 @@ Stop.
 
 ---
 
-## Phase 6 — LLM Explanation
+## Phase 6 - LLM Explanation
 
 Build:
 
@@ -1391,7 +1391,7 @@ Stop.
 
 ---
 
-## Phase 7 — Frontend Product Surface
+## Phase 7 - Frontend Product Surface
 
 Build:
 
@@ -1422,7 +1422,7 @@ Stop.
 
 ---
 
-## Phase 8 — Admin / Research Views
+## Phase 8 - Admin / Research Views
 
 Build:
 
@@ -1441,7 +1441,7 @@ Stop.
 
 ---
 
-## Phase 9 — Hardening & Launch
+## Phase 9 - Hardening & Launch
 
 Build/verify:
 
@@ -1504,13 +1504,13 @@ Do not jump ahead and create fake dependencies or placeholders to make a later p
 
 Every phase follows these rules.
 
-## Rule 1 — No ghost folders/files
+## Rule 1 - No ghost folders/files
 
 Every file and directory must have a justified responsibility.
 
 No speculative architecture folders.
 
-## Rule 2 — No fake functionality
+## Rule 2 - No fake functionality
 
 Forbidden:
 
@@ -1523,7 +1523,7 @@ Forbidden:
 
 A feature is either genuinely implemented or not implemented.
 
-## Rule 3 — No premature abstraction
+## Rule 3 - No premature abstraction
 
 Do not introduce factories/plugin systems/interfaces merely for hypothetical future implementations.
 
@@ -1531,7 +1531,7 @@ Use abstraction where an explicit second concrete implementation exists or where
 
 The LLM adapter is provider-abstracted because provider swapping is an explicit architectural requirement.
 
-## Rule 4 — No silent scope expansion
+## Rule 4 - No silent scope expansion
 
 If implementation exposes a requirement not covered by the governing documents:
 
@@ -1546,11 +1546,11 @@ Especially do not unilaterally alter:
 - schema;
 - architecture.
 
-## Rule 5 — GNN predicts, LLM explains
+## Rule 5 - GNN predicts, LLM explains
 
 This is a structural code boundary.
 
-## Rule 6 — Every claim has a traceable source
+## Rule 6 - Every claim has a traceable source
 
 Do not label an output as a calibrated probability unless the current model version has actually passed calibration validation.
 
@@ -1593,15 +1593,15 @@ Never disguise category 2 as category 1.
 
 When implementation encounters something that is not explicitly specified:
 
-### Step 1 — Check whether it is mechanically implied
+### Step 1 - Check whether it is mechanically implied
 
 If the behavior is directly required by an existing binding contract and does not introduce a new product, architecture, schema, security, privacy, or research decision, implement the smallest compliant behavior.
 
-### Step 2 — Check for an existing open item
+### Step 2 - Check for an existing open item
 
 If the source documents already identify the matter as an open/tunable implementation item, do not convert it into a new fixed architectural decision. Use configuration where the architecture explicitly calls for tunability.
 
-### Step 3 — Escalate genuine ambiguity
+### Step 3 - Escalate genuine ambiguity
 
 If the decision would introduce or change:
 
@@ -1665,7 +1665,7 @@ The product requirements and architecture remain authoritative.
 
 For every phase:
 
-## Step A — Read authority
+## Step A - Read authority
 
 Before coding, inspect:
 
@@ -1675,13 +1675,13 @@ Before coding, inspect:
 - relevant Rules;
 - current phase definition.
 
-## Step B — Inspect repository
+## Step B - Inspect repository
 
 Determine what actually exists.
 
 Do not assume a previous phase exists merely because a document says it should.
 
-## Step C — State exact scope
+## Step C - State exact scope
 
 Identify:
 
@@ -1690,15 +1690,15 @@ Identify:
 - tests required;
 - exit gate.
 
-## Step D — Implement only that scope
+## Step D - Implement only that scope
 
 Do not opportunistically implement future phases.
 
-## Step E — Test continuously
+## Step E - Test continuously
 
 Run targeted tests first, then phase-level tests.
 
-## Step F — Validate against source
+## Step F - Validate against source
 
 Check implementation against:
 
@@ -1707,7 +1707,7 @@ Check implementation against:
 - Rules;
 - phase gate.
 
-## Step G — Report
+## Step G - Report
 
 Provide:
 
@@ -1718,7 +1718,7 @@ Provide:
 - unresolved issues;
 - exit-gate status.
 
-## Step H — Stop
+## Step H - Stop
 
 If the hard exit gate passes, stop.
 

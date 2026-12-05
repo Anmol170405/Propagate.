@@ -1,5 +1,5 @@
 """
-ML Inference schemas — Phases.md Phase 4, Architecture.md §4 `analyses`
+ML Inference schemas - Phases.md Phase 4, Architecture.md §4 `analyses`
 columns this eventually feeds (verdict, raw_score, confidence_band,
 is_calibrated_prob, propagation_available, interaction_available).
 

@@ -1,5 +1,5 @@
 """
-/api/v1/auth/* — Phase 1 (Phases.md).
+/api/v1/auth/* - Phase 1 (Phases.md).
 """
 from typing import Literal
 
@@ -24,7 +24,7 @@ from app.db.session import get_db
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 # PRD Batch B: HttpOnly + Secure + SameSite. SameSite=lax is the
-# judgment call here (not pinned by PRD) — balances CSRF protection
+# judgment call here (not pinned by PRD) - balances CSRF protection
 # with normal top-level-navigation login flows; flagged in the
 # implementation report rather than silently chosen without mention.
 _COOKIE_SAMESITE: Literal["lax"] = "lax"
@@ -98,7 +98,7 @@ def login(
             headers={"Retry-After": str(exc.retry_after_seconds)},
         ) from exc
     except InvalidCredentials as exc:
-        # Same message for "no such user" and "wrong password" —
+        # Same message for "no such user" and "wrong password" -
         # enumeration-safe.
         raise HTTPException(
             status.HTTP_401_UNAUTHORIZED, detail="Invalid email or password"

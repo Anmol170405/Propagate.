@@ -1,4 +1,4 @@
-"""/api/v1/search — private history + permitted shared analyses only (PRD §4.7)."""
+"""/api/v1/search - private history + permitted shared analyses only (PRD §4.7)."""
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 

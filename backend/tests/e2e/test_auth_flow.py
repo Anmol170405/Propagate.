@@ -3,7 +3,7 @@ Phases.md Phase 1 exit gate, verbatim: "full E2E path signup -> login
 -> logout -> password reset -> account deletion passes."
 
 Implemented as a backend-driven flow through real HTTP endpoints and
-a real database (not mocked) rather than a Playwright browser test —
+a real database (not mocked) rather than a Playwright browser test -
 flagged in the implementation report as a scope decision, since
 there's no real frontend UI yet for Playwright to drive. Full browser
 E2E (Architecture.md §10 / Rules.md §5) is Phase 7's job, once the

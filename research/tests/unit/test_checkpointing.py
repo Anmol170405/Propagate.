@@ -7,10 +7,10 @@ from propagate_research.train.checkpointing import CheckpointManager
 class _MockStatefulComponent:
     """A minimal stand-in for a torch.nn.Module or torch.optim.Optimizer
     satisfying the state_dict()/load_state_dict() protocol. This is
-    NOT a model — it exists purely to validate that CheckpointManager's
+    NOT a model - it exists purely to validate that CheckpointManager's
     save/load/resume mechanics behave correctly, independent of any
     deep-learning framework. Model correctness is out of scope here
-    (and out of scope for this whole sandbox — see Phase 3 report)."""
+    (and out of scope for this whole sandbox - see Phase 3 report)."""
 
     def __init__(self, value: int = 0):
         self.value = value

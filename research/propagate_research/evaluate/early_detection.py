@@ -1,9 +1,9 @@
 """
 Early-detection robustness curve (Phases.md Batch M): "fraction-of-
-observed-propagation" — how does model performance degrade as less of
+observed-propagation" - how does model performance degrade as less of
 the cascade has been observed.
 
-IMPORTANT — this is a STRUCTURAL APPROXIMATION, not a literal
+IMPORTANT - this is a STRUCTURAL APPROXIMATION, not a literal
 wall-clock curve (Phase 3 plan, Finding B): UPFD's distributed
 artifact does not retain per-node timestamps, only the already-
 resolved directed tree structure. What edge direction *does* encode

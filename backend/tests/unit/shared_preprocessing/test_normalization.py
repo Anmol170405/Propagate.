@@ -66,7 +66,7 @@ def test_content_hash_differs_for_different_text():
 
 
 def test_content_hash_same_for_differently_formatted_equivalent_text():
-    # Same article, differently sourced/whitespaced/quoted — this is
+    # Same article, differently sourced/whitespaced/quoted - this is
     # the property the Phase 2 exit gate depends on.
     a = canonicalize("The \u201cbig\u201d news\u2014today.\n\nMore text.")
     b = canonicalize("The   \"big\"   news-today.   More text.")

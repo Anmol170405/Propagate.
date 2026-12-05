@@ -1,9 +1,9 @@
 """
-Security response headers — Architecture.md §8: "HTTPS enforced,
+Security response headers - Architecture.md §8: "HTTPS enforced,
 secure/HttpOnly/SameSite cookies, CSP, HSTS, X-Content-Type-Options,
 Referrer-Policy, frame-ancestors protection." Cookies (secure/
 HttpOnly/SameSite) are already set where sessions are issued (Phase
-1, app/auth) — this middleware covers the remaining response-header
+1, app/auth) - this middleware covers the remaining response-header
 items, none of which existed anywhere in the app before Phase 9.
 
 HSTS is gated to ENVIRONMENT == "production": sending

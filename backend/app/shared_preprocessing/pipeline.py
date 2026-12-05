@@ -5,12 +5,12 @@ Architecture.md §2 describes two entry points (offline dataset,
 online submission); Phase 2's scope is the three ways *content*
 reaches either entry point (pasted text, URL, file upload). All three
 converge on the same canonicalize() + compute_content_hash() core
-(normalization.py) — that convergence is what makes the exit gate
+(normalization.py) - that convergence is what makes the exit gate
 (identical content_hash for the same article via all three paths)
 possible, and it's the thing Rules.md §2 ("preprocessing is one
 codebase") is actually protecting.
 
-No DB writes, no ML-facing code, no submission endpoint here — per the
+No DB writes, no ML-facing code, no submission endpoint here - per the
 approved Phase 2 plan, this module returns data to its caller and
 stops.
 """

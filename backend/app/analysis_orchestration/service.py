@@ -1,8 +1,8 @@
 """
-Analysis Orchestration service — Phases.md Phase 5, Architecture.md
+Analysis Orchestration service - Phases.md Phase 5, Architecture.md
 §5/§6.2/§6.3. Only this module calls Shared Preprocessing, ML
 Inference, Graph Processor, and (Phase 6) the LLM Adapter directly
-(Rules.md §2 — module isolation).
+(Rules.md §2 - module isolation).
 """
 from __future__ import annotations
 
@@ -306,7 +306,7 @@ def cancel_analysis(db: Session, *, user: User, reference_id: UUID) -> str:
 
 
 def mark_explanation_retry(db: Session, *, user: User, reference_id: UUID) -> Analysis:
-    """PRD §5: the explicit "explanation unavailable — retry" state's
+    """PRD §5: the explicit "explanation unavailable - retry" state's
     retry action. Only eligible once the prediction itself is
     complete and the explanation genuinely failed (extra_metadata's
     explanation_status == "unavailable") -- retrying a still-pending
@@ -387,7 +387,7 @@ def search(
     db: Session, *, user: User, query_text: str, limit: int = 20
 ) -> list[tuple[AnalysisReference, Analysis]]:
     """Private history + permitted shared analyses only (Architecture
-    §4/PRD §4.7) — never every analysis ever submitted."""
+    §4/PRD §4.7) - never every analysis ever submitted."""
     q_pattern = f"%{query_text}%"
     own = (
         select(AnalysisReference, Analysis)

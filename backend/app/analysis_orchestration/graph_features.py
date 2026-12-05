@@ -1,5 +1,5 @@
 """
-Live graph/feature construction — PRD §4.3 / Architecture.md §6.3 / Phases.md Phase 4 & 5.
+Live graph/feature construction - PRD §4.3 / Architecture.md §6.3 / Phases.md Phase 4 & 5.
 
 This is the ONE place live content becomes a relation-typed graph.
 Every other file calls only build_live_graph(), never touches feature

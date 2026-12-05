@@ -2,7 +2,7 @@
 
 Found in audit: role has always been documented as one of
 'user'/'admin'/'research' (PRD Batch C, comment in user.py), but
-nothing enforced that at the database level — only application code
+nothing enforced that at the database level - only application code
 ever happened to write 'user'. This makes the documented invariant
 enforced rather than implicit.
 

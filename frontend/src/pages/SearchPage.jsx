@@ -430,7 +430,7 @@ function ResultRow({ item, showToast, onDeleted }) {
             {item.confidence_band || "Standard"}
           </span>
         ) : (
-          <span className="text-on-surface-variant text-xs">—</span>
+          <span className="text-on-surface-variant text-xs">-</span>
         )}
       </td>
 

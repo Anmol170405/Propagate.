@@ -1,7 +1,7 @@
 """
-Account-deletion cascade — Architecture.md §6.5. Called from the API
+Account-deletion cascade - Architecture.md §6.5. Called from the API
 layer alongside auth.service.delete_account, NOT called by auth/
-itself (Rules.md §2 module-isolation direction — auth must not reach
+itself (Rules.md §2 module-isolation direction - auth must not reach
 into analysis_orchestration).
 
 users.id -> analysis_references.user_id is ON DELETE CASCADE, but
@@ -31,7 +31,7 @@ def purge_user_analyses(db: Session, user_id: UUID) -> None:
 
         if analysis is not None and analysis.visibility == "private":
             # Nothing else can reference a private analysis (by
-            # construction — visibility.py never promotes it), so
+            # construction - visibility.py never promotes it), so
             # it's now safe to remove.
             other_refs = (
                 db.query(AnalysisReference)

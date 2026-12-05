@@ -157,11 +157,11 @@ export default function SettingsPage() {
                     <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                       <div className="bg-surface-container-low/60 p-3.5 rounded-lg border border-outline-variant/40">
                         <dt className="text-on-surface-variant font-medium text-[11px] mb-1">Display Name</dt>
-                        <dd className="text-on-surface font-semibold text-sm">{user?.display_name || "—"}</dd>
+                        <dd className="text-on-surface font-semibold text-sm">{user?.display_name || "-"}</dd>
                       </div>
                       <div className="bg-surface-container-low/60 p-3.5 rounded-lg border border-outline-variant/40">
                         <dt className="text-on-surface-variant font-medium text-[11px] mb-1">Email Address</dt>
-                        <dd className="text-on-surface font-semibold text-sm">{user?.email || "—"}</dd>
+                        <dd className="text-on-surface font-semibold text-sm">{user?.email || "-"}</dd>
                       </div>
                       <div className="bg-surface-container-low/60 p-3.5 rounded-lg border border-outline-variant/40">
                         <dt className="text-on-surface-variant font-medium text-[11px] mb-1">Platform Role</dt>
@@ -179,7 +179,7 @@ export default function SettingsPage() {
                                 month: "short",
                                 day: "numeric",
                               })
-                            : "—"}
+                            : "-"}
                         </dd>
                       </div>
                     </dl>

@@ -1,19 +1,19 @@
 """
 Checkpoint save/load/resume mechanics for Decision 4 (Colab/Kaggle are
-non-persistent, session-limited — a disconnect or timeout must not
+non-persistent, session-limited - a disconnect or timeout must not
 lose a training run).
 
 Deliberately framework-agnostic: this module never imports torch. It
 operates on anything with a `.state_dict()` / `.load_state_dict()`
 pair (torch modules and torch optimizers both satisfy this duck-typed
-protocol, but so does a plain test double) — that's what makes the
+protocol, but so does a plain test double) - that's what makes the
 checkpoint/resume *infrastructure* unit-testable in an environment
 with no torch installed, as distinct from testing model correctness,
 which this module makes no claims about.
 
 Design: every checkpoint directory is config-driven (a plain path
 string), so the identical code points at a local folder here, a
-Drive-mounted path on Colab, or /kaggle/working/ on Kaggle — no
+Drive-mounted path on Colab, or /kaggle/working/ on Kaggle - no
 environment branching in this module or its caller.
 """
 import json
@@ -41,7 +41,7 @@ class CheckpointMetadata:
 class CheckpointManager:
     """One instance per training run. `checkpoint_dir` is created if
     it doesn't exist. Every save writes two files: `epoch_<N>.pt`
-    (model + optimizer state via pickle — swap for torch.save in the
+    (model + optimizer state via pickle - swap for torch.save in the
     real training environment, see note below) and a matching
     `epoch_<N>.json` (human-readable metadata: epoch, metrics, run_id,
     timestamp) so a run's progress can be inspected without
@@ -55,7 +55,7 @@ class CheckpointManager:
     should subclass or configure this with torch.save/torch.load for
     the state blob instead of pickle, for the usual reasons (pickle
     is not a safe/portable format for tensors across torch versions/
-    devices) — the directory layout, metadata schema, and resume
+    devices) - the directory layout, metadata schema, and resume
     logic below do not change either way.
     """
 
@@ -84,7 +84,7 @@ class CheckpointManager:
         extra: dict[str, Any] | None = None,
     ) -> CheckpointMetadata:
         """Writes the state blob and metadata, then atomically updates
-        the `latest.json` pointer last — so a crash mid-save never
+        the `latest.json` pointer last - so a crash mid-save never
         leaves `latest.json` pointing at a partially-written
         checkpoint. This is the specific mechanism that makes
         mid-training disconnects safe to resume from."""

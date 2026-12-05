@@ -3,7 +3,7 @@ Aggregates all /api/v1 routes.
 
 Phase 0 registered only health. Phase 1 adds auth. Later phases
 register their routers here (analyses, search, history, admin,
-research) — Architecture.md §5.
+research) - Architecture.md §5.
 """
 from fastapi import APIRouter
 

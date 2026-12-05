@@ -30,7 +30,7 @@ app.add_middleware(SecurityHeadersMiddleware, settings=settings)
 # explicit about all three dimensions (origin, method, header) is the
 # more defensible reading of "restricted," not just origin-restricted
 # with everything else left open. Extend this list when a real new
-# method/header is needed — not preemptively.
+# method/header is needed - not preemptively.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,

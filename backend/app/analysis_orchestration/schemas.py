@@ -1,4 +1,4 @@
-"""Phase 5 request/response schemas — Architecture.md §5."""
+"""Phase 5 request/response schemas - Architecture.md §5."""
 from __future__ import annotations
 
 from datetime import datetime
@@ -33,7 +33,7 @@ class AnalysisStatusResponse(BaseModel):
 
 
 class GraphSubsetResponse(BaseModel):
-    """Mirrors app.graph_processor.filtering.GraphSubset exactly —
+    """Mirrors app.graph_processor.filtering.GraphSubset exactly -
     no coordinates (Rules.md §2: graph layout never happens
     server-side). This is the smallest spec-consistent way to expose
     what Graph Processor already computes: reuse the existing shape

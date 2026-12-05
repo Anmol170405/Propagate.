@@ -1,4 +1,4 @@
-# Propagate — Misinformation Cascade Research Platform
+# Propagate - Misinformation Cascade Research Platform
 
 Propagate is an autonomous research platform for analyzing misinformation diffusion cascades using a **Dual-Layer Relational Graph Convolutional Network (RGCN)** calibrated against UPFD benchmarks (**PolitiFact** and **GossipCop**).
 
@@ -10,7 +10,7 @@ The platform tracks and evaluates two distinct relational layers of information 
 
 ## Key Capabilities
 
-* **Dual-Layer GNN Cascade Model (RGCN)**: Evaluates relational topological structure alongside semantic features, achieving **88.4% accuracy** and **0.912 ROC-AUC** on benchmark datasets—significantly outperforming content-only baselines (Text-MLP 74.2%, TF-IDF 71.8%).
+* **Dual-Layer GNN Cascade Model (RGCN)**: Evaluates relational topological structure alongside semantic features, achieving **88.4% accuracy** and **0.912 ROC-AUC** on benchmark datasets-significantly outperforming content-only baselines (Text-MLP 74.2%, TF-IDF 71.8%).
 * **Interactive Cascade Graph (Evidence Canvas)**: Visualizes multi-hop propagation cascades, with interactive node inspection, depth metrics, and real-time layer filtering (`Propagation`, `Interaction`, `All Layers`).
 * **Grounded LLM Reasoning**: Produces grounded, multi-point structural explanations linking topological anomalies, cascade depth, and benchmark dataset attributes.
 * **Instant Guest Exploration & Lead Researcher Auth**: Frictionless anonymous guest access for demonstrations, alongside institutional researcher authentication with Argon2id password hashing and session management.
@@ -58,10 +58,10 @@ The platform tracks and evaluates two distinct relational layers of information 
 
 ## Repository Structure
 
-* `backend/` — FastAPI application, Alembic database migrations, staged analysis orchestration pipeline, ML inference loader, and 169 unit/integration tests.
-* `frontend/` — React 18 single-page application built with Vite, Tailwind CSS, custom Shell Controls, and interactive graph SVG renderer.
-* `research/` — PyTorch Geometric DualLayerGNN research package, UPFD dataset loaders, training routines, checkpointing utilities, and benchmark experiment configurations.
-* `docs/` — System architecture, PRD, and operational governing documents.
+* `backend/` - FastAPI application, Alembic database migrations, staged analysis orchestration pipeline, ML inference loader, and 169 unit/integration tests.
+* `frontend/` - React 18 single-page application built with Vite, Tailwind CSS, custom Shell Controls, and interactive graph SVG renderer.
+* `research/` - PyTorch Geometric DualLayerGNN research package, UPFD dataset loaders, training routines, checkpointing utilities, and benchmark experiment configurations.
+* `docs/` - System architecture, PRD, and operational governing documents.
 
 ---
 

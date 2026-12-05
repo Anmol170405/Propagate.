@@ -1,12 +1,12 @@
 """
-analysis_references table — Architecture.md §4.
+analysis_references table - Architecture.md §4.
 
 The private relationship: user <-> analysis. Always private to the
 user regardless of the referenced analysis's visibility. History and
 Search (Phase 5/7) query this table joined to `analyses`.
 
 ON DELETE RESTRICT on analysis_id: an `analyses` row must never be
-deleted out from under a reference that still points to it — Phase 5's
+deleted out from under a reference that still points to it - Phase 5's
 account-deletion mechanism (Architecture.md §6.5) removes the
 analysis_references row first, and only removes the analyses row
 itself when it was private and now orphaned.

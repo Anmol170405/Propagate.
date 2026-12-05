@@ -1,4 +1,4 @@
-"""Thin RQ job wrappers — no business logic, so pipeline.py and the
+"""Thin RQ job wrappers - no business logic, so pipeline.py and the
 Phase 6 adapter stay testable without a real queue."""
 from __future__ import annotations
 

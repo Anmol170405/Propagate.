@@ -1,4 +1,4 @@
-"""Domain exceptions — kept separate from FastAPI's HTTPException so
+"""Domain exceptions - kept separate from FastAPI's HTTPException so
 service.py stays framework-agnostic (matches app/auth/exceptions.py)."""
 
 

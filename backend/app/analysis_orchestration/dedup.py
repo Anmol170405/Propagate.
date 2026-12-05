@@ -1,4 +1,4 @@
-"""Duplicate detection — Architecture.md §6.2, Rules.md §2: the ONLY
+"""Duplicate detection - Architecture.md §6.2, Rules.md §2: the ONLY
 place the five-value version tuple is used as a lookup key."""
 from __future__ import annotations
 

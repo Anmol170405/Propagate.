@@ -1,4 +1,4 @@
-"""Redis client — first real consumer of settings.REDIS_URL, which
+"""Redis client - first real consumer of settings.REDIS_URL, which
 was provisioned in Phase 0 but unwired until now."""
 from __future__ import annotations
 

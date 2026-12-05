@@ -1,13 +1,13 @@
 """
 Upload validation for .txt/.pdf files (Phases.md Phase 2 scope,
 Rules.md §6: "Every uploaded file goes through MIME/size/structure
-validation before touching any parsing library — no parsing-then-
+validation before touching any parsing library - no parsing-then-
 validating").
 
 validate_upload() is the only function in this module and it is a
 pure gate: it either returns which kind of file this is ("txt" or
 "pdf") or raises. Nothing here calls pypdf or decodes the file as
-text — that's extraction.py's job, and it only runs after this
+text - that's extraction.py's job, and it only runs after this
 function has already accepted the bytes.
 """
 from pathlib import Path

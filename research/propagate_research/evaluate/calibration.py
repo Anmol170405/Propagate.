@@ -2,10 +2,10 @@
 Calibration assessment (Phases.md Batch K): reliability diagram data,
 Brier score, and temperature scaling. Determines whether
 `is_calibrated_prob` can be `true` for a given model version
-(Phases.md exit gate) — that verdict is a threshold judgment made by
+(Phases.md exit gate) - that verdict is a threshold judgment made by
 the caller against `CalibrationReport`, not baked into this module.
 
-Pure numpy/scipy — no torch dependency, so this is fully testable
+Pure numpy/scipy - no torch dependency, so this is fully testable
 here regardless of which model (baseline or GNN) produced the scores.
 """
 from dataclasses import dataclass
@@ -64,7 +64,7 @@ def reliability_diagram(
 ) -> list[ReliabilityBin]:
     """Bins predicted probabilities into `n_bins` equal-width buckets
     over [0, 1] and reports, per bucket, the mean predicted
-    probability vs. the empirical fraction of positives — the
+    probability vs. the empirical fraction of positives - the
     standard reliability-diagram construction. Empty bins are
     reported (mean/accuracy = None, count = 0) rather than omitted,
     so a caller plotting this always gets exactly n_bins entries."""
@@ -102,7 +102,7 @@ def reliability_diagram(
 
 def expected_calibration_error(bins: list[ReliabilityBin], n_total: int) -> float:
     """Weighted average |confidence - accuracy| across non-empty bins,
-    weighted by bin occupancy — the standard ECE definition."""
+    weighted by bin occupancy - the standard ECE definition."""
     if n_total <= 0:
         raise ValueError("n_total must be positive")
     ece = 0.0
@@ -138,7 +138,7 @@ def fit_temperature(
     binary classification). Returns T; callers apply it as
     sigmoid(logits / T) to get calibrated probabilities. Only meant to
     be *fit* on a held-out validation set, never on the training or
-    test split — that split discipline is the caller's
+    test split - that split discipline is the caller's
     responsibility, this function has no notion of which split it was
     given."""
     y_true = np.asarray(y_true, dtype=float)

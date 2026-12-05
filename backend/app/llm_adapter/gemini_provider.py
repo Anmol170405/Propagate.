@@ -1,8 +1,8 @@
 """
-Real Gemini provider — Architecture.md §5/§6.4: "structured JSON
+Real Gemini provider - Architecture.md §5/§6.4: "structured JSON
 output + schema validation, not prompting alone." Uses httpx directly
 against Gemini's REST endpoint rather than adding the
-google-generativeai SDK as a new dependency — httpx is already an
+google-generativeai SDK as a new dependency - httpx is already an
 approved Phase 2 dependency and the REST call is simple enough not to
 need it.
 """

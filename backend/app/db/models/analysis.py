@@ -1,15 +1,15 @@
 """
-analyses table — Architecture.md §4, §6.2.
+analyses table - Architecture.md §4, §6.2.
 
 The reusable computational artifact. `id` is the sole cross-table
-identity (Master Build §9, Rules.md §2) — the five-value version
+identity (Master Build §9, Rules.md §2) - the five-value version
 tuple below is a UNIQUE constraint used only for deduplication
 lookups in Analysis Orchestration (Phase 5), never stored or treated
 as an identity anywhere else.
 
 content_hash canonicalization note (Architecture.md §4/§13, Master
 Build §9.3): this column holds the hash of the FULLY EXTRACTED AND
-NORMALIZED TEXT produced by Shared Preprocessing (Phase 2) — the same
+NORMALIZED TEXT produced by Shared Preprocessing (Phase 2) - the same
 canonical text fed to the text encoder. input_type is stored for
 display/audit only and is deliberately excluded from the uniqueness
 identity.

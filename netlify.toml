@@ -1,6 +1,6 @@
-# Frontend deploy (Netlify). Backend runs on Render (see render.yaml).
-# STEP: after the Render backend is live, replace YOUR-RENDER-SERVICE below
-# with its real hostname (e.g. propagate-api.onrender.com).
+# Frontend deploy (Netlify). Backend runs on a Hugging Face Space (see DEPLOY.md).
+# STEP: after the Hugging Face Space is live, replace YOUR-HF-USERNAME-propagate-api below
+# with its real hostname (shown on the Space page, lowercase).
 
 [build]
   base = "frontend"
@@ -15,7 +15,7 @@
 # domain would never receive it).
 [[redirects]]
   from = "/api/*"
-  to = "https://YOUR-RENDER-SERVICE.onrender.com/api/:splat"
+  to = "https://YOUR-HF-USERNAME-propagate-api.hf.space/api/:splat"
   status = 200
   force = true
 

@@ -1,9 +1,9 @@
 """
-Phase 6 structured I/O schemas — Architecture.md §3/§6.4.
+Phase 6 structured I/O schemas - Architecture.md §3/§6.4.
 
 EvidencePayload is the ONLY thing the LLM ever sees: pipeline outputs
 already computed by ML Inference, never raw article text re-fed for
-independent judgment (Rules.md §1 Rule 5 — the GNN predicts, the LLM
+independent judgment (Rules.md §1 Rule 5 - the GNN predicts, the LLM
 only explains). ExplanationResponse is schema-validated on the way
 back, not trusted as free text.
 """

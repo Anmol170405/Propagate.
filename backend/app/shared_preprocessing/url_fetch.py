@@ -21,7 +21,7 @@ Two layers of defense, deliberately combined:
 
 Redirects are followed manually (`follow_redirects=False` on the
 client) specifically so each hop re-enters this same validate-then-pin
-path — a redirect to an internal address is blocked exactly like a
+path - a redirect to an internal address is blocked exactly like a
 direct request to one would be. This is the "per-redirect-hop
 revalidation" the approved plan calls for.
 """
@@ -49,7 +49,7 @@ _USER_AGENT = "PropagateBot/1.0 (+shared-preprocessing; SSRF-guarded fetcher)"
 def _is_blocked_ip(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
     """RFC1918/loopback/link-local per Architecture.md §6.7, plus the
     other non-public ranges Python's ipaddress module classifies
-    (multicast, reserved, unspecified) as defense in depth — a cloud
+    (multicast, reserved, unspecified) as defense in depth - a cloud
     metadata endpoint like 169.254.169.254 is link-local and is caught
     here."""
     return bool(
@@ -65,7 +65,7 @@ def _is_blocked_ip(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
 def _resolve_safe_ip(hostname: str, port: int) -> str:
     """Resolves hostname and returns one validated-safe IP literal to
     connect to. Blocks if ANY resolved address is disallowed (not just
-    the first one) — a hostname that resolves to a mix of public and
+    the first one) - a hostname that resolves to a mix of public and
     internal addresses is treated as untrustworthy for this request."""
     try:
         addrinfo = socket.getaddrinfo(hostname, port, proto=socket.IPPROTO_TCP)
@@ -146,7 +146,7 @@ def fetch_and_extract(
     """Fetches `url`, following redirects manually with independent
     SSRF revalidation on every hop. Returns (final_url, body_bytes,
     content_type). `transport` is exposed only for tests (httpx's
-    MockTransport) — production callers never pass it."""
+    MockTransport) - production callers never pass it."""
     settings = get_settings()
     timeout = settings.PREPROCESSING_URL_FETCH_TIMEOUT_SECONDS
     max_redirects = settings.PREPROCESSING_URL_FETCH_MAX_REDIRECTS

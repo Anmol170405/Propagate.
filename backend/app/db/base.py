@@ -19,7 +19,7 @@ class Base(DeclarativeBase):
     # TIMESTAMPTZ). Without this, SQLAlchemy's default type inference
     # for a bare `Mapped[datetime]` annotation maps to a naive
     # DateTime(timezone=False) and silently strips tzinfo on every
-    # read — a real bug found while implementing Phase 1's password-
+    # read - a real bug found while implementing Phase 1's password-
     # reset expiry check, not something that showed up in Phase 0
     # (health check never compared datetimes). Fixed once, here, for
     # every model rather than patched per-column.

@@ -1,9 +1,9 @@
 """
 Full metric suite (Phases.md Batch K): Accuracy, Precision, Recall, F1,
-ROC-AUC, PR-AUC, Specificity, confusion matrix — per-domain and
+ROC-AUC, PR-AUC, Specificity, confusion matrix - per-domain and
 aggregate. Operates on plain arrays of true labels / predicted labels
 / predicted probabilities, so it has no dependency on torch or any
-particular model — any component (baseline or GNN) that produces
+particular model - any component (baseline or GNN) that produces
 predictions in this shape can be scored the same way.
 
 Label convention: 1 = Fake, 0 = Real (binary, per the locked Phase 3
@@ -57,7 +57,7 @@ def compute_metrics(
     y_score: np.ndarray | list[float] | None = None,
 ) -> MetricReport:
     """y_true/y_pred: 0/1 labels. y_score: predicted P(Fake), needed
-    for ROC-AUC/PR-AUC — if omitted, those two fields are None rather
+    for ROC-AUC/PR-AUC - if omitted, those two fields are None rather
     than silently substituted with something misleading.
 
     Raises ValueError on empty input or length mismatch rather than

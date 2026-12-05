@@ -1,5 +1,5 @@
 """
-Generic Redis sliding-window rate limiter — Architecture.md §6.6.
+Generic Redis sliding-window rate limiter - Architecture.md §6.6.
 Cross-cutting primitive (lives in core/, not a module-to-module call)
 since both Analysis Orchestration (analyses/hour, concurrent in-flight)
 and, in Phase 6, LLM Adapter (tokens/day) need it.

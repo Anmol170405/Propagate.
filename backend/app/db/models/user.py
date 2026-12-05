@@ -1,5 +1,5 @@
 """
-users table — Architecture.md §4.
+users table - Architecture.md §4.
 """
 import uuid
 from datetime import datetime
@@ -20,7 +20,7 @@ class User(Base):
     )
     email: Mapped[str] = mapped_column(CITEXT, unique=True, nullable=False)
     display_name: Mapped[str] = mapped_column(Text, nullable=False)
-    password_hash: Mapped[str] = mapped_column(Text, nullable=False)  # Argon2id — Phase 1
+    password_hash: Mapped[str] = mapped_column(Text, nullable=False)  # Argon2id - Phase 1
     # 'user'|'admin'|'research'
     role: Mapped[str] = mapped_column(Text, nullable=False, default="user")
     email_verified_at: Mapped[datetime | None] = mapped_column(nullable=True)

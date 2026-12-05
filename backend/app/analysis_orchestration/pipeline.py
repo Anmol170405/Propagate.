@@ -1,5 +1,5 @@
 """
-Analysis Orchestration pipeline — Architecture.md §6.3 staged worker.
+Analysis Orchestration pipeline - Architecture.md §6.3 staged worker.
 Extraction already happened synchronously at submission time (see
 api/v1/analyses.py), so this job starts at preparing_features.
 """
@@ -14,7 +14,7 @@ def _set_stage(analysis, stage: str) -> None:
 
 
 def run_analysis_pipeline(analysis_id: str) -> None:
-    """RQ job entry point — opens its own DB session since RQ workers
+    """RQ job entry point - opens its own DB session since RQ workers
     run in a separate process from the request."""
     from app.db.session import SessionLocal
 
@@ -47,7 +47,7 @@ def _run(db, analysis_id: str) -> None:
 
         if not settings.ACTIVE_MODEL_VERSION:
             raise RuntimeError(
-                "No ACTIVE_MODEL_VERSION configured — no real trained model "
+                "No ACTIVE_MODEL_VERSION configured - no real trained model "
                 "artifact exists yet (Blocker 2). Refusing to fabricate a verdict."
             )
 
@@ -167,7 +167,7 @@ def _run(db, analysis_id: str) -> None:
 
 
 def run_explanation_stage(analysis_id: str) -> None:
-    """Phase 6 stage — separate queue (core/queue.py) so a slow/failed
+    """Phase 6 stage - separate queue (core/queue.py) so a slow/failed
     LLM call never blocks the already-complete prediction from being
     served (PRD §4.5)."""
     from app.db.session import SessionLocal

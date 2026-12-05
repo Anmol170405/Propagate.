@@ -101,14 +101,14 @@ def test_password_reset_flow_end_to_end(client, db_session):
     )
     assert request_resp.status_code == 200
 
-    # No email provider is configured (flagged gap) — for the test we
+    # No email provider is configured (flagged gap) - for the test we
     # go through the service layer directly to obtain the raw token,
     # the same way a real email link would deliver it to the user.
     from app.db.models.password_reset_token import PasswordResetToken
 
     token_row = db_session.query(PasswordResetToken).one()
     # Reconstruct a raw token that hashes to token_row.token_hash isn't
-    # possible (that's the point of hashing) — so exercise the service
+    # possible (that's the point of hashing) - so exercise the service
     # function directly with a freshly generated token for this test.
     from app.core.security import generate_opaque_token, hash_token
 
@@ -162,7 +162,7 @@ def test_login_always_calls_verify_password_even_for_nonexistent_user(client, mo
     entirely when no user row existed, making 'no such user' return
     measurably faster than 'wrong password' despite an identical
     response body. This asserts the code path itself always reaches
-    verify_password — a timing measurement would be flaky in CI, but
+    verify_password - a timing measurement would be flaky in CI, but
     this proves the fix structurally.
     """
     import app.auth.service as service_module
@@ -260,7 +260,7 @@ def test_rbac_require_role_enforced_at_api_layer():
     """
     Phases.md Phase 1: 'RBAC roles present in schema and enforced at
     the API layer.' No admin-only endpoint exists yet under
-    /api/v1/auth (correctly — none is required by PRD/Architecture for
+    /api/v1/auth (correctly - none is required by PRD/Architecture for
     Phase 1), so this proves the require_role dependency itself
     actually rejects/accepts by role, using a minimal probe route
     rather than a real product endpoint that doesn't exist yet.

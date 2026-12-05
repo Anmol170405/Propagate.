@@ -3,11 +3,11 @@ Shared test fixtures.
 
 Integration tests run against a real Postgres instance (the same
 docker-compose service used for local dev, or the postgres service
-container in CI) — never sqlite or a mock — because the schema uses
+container in CI) - never sqlite or a mock - because the schema uses
 Postgres-specific types (CITEXT, JSONB, UUID) and Rules.md §3.4/§5
 treat the Architecture.md schema as binding, not illustrative.
 
-IMPORTANT — schema comes from Alembic, not from this fixture. An
+IMPORTANT - schema comes from Alembic, not from this fixture. An
 earlier version of this fixture called Base.metadata.create_all() /
 drop_all(), which regenerates schema straight from the ORM's own type
 inference rather than from alembic/versions/0001_base_schema.py. That
@@ -16,7 +16,7 @@ datetime mismatch was found this way, undetected, because the
 create_all()-generated columns didn't match what `alembic upgrade
 head` actually produces). Tests must run against the exact schema
 production gets, so this fixture assumes migrations have already been
-applied (`alembic upgrade head` — already a required step before
+applied (`alembic upgrade head` - already a required step before
 `pytest` in PHASE0_SETUP.md and .github/workflows/ci.yml) and does
 not create or drop any schema itself.
 """
@@ -52,7 +52,7 @@ def db_session(db_engine):
     join_transaction_mode="create_savepoint" (SQLAlchemy 2.0's
     documented pattern for this exact situation) makes session.commit()
     release/reopen a SAVEPOINT instead, so the outer transaction stays
-    open until this fixture rolls it back — full isolation regardless
+    open until this fixture rolls it back - full isolation regardless
     of how much the code under test commits.
     """
     connection = db_engine.connect()
@@ -83,7 +83,7 @@ def client(db_session):
     app.dependency_overrides[get_db] = _override_get_db
     # base_url is https, not the TestClient default http://testserver.
     # Phase 1's session cookies are correctly marked Secure (Rules.md
-    # §11 — never weaken this for local-dev convenience), and a
+    # §11 - never weaken this for local-dev convenience), and a
     # Secure cookie is dropped by any HTTP client's cookie jar
     # (including httpx's, which backs TestClient) when the scheme is
     # plain http. Real deployments are always https (Netlify/Render);

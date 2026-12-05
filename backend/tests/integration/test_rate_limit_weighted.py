@@ -2,7 +2,7 @@
 Phase 9 / PRD §5 "token budgets for LLM calls": tests only the new
 weighted-variant addition to core/rate_limit.py (check_and_increment
 and current_count already existed from Phase 5 and are unchanged/
-untested here — out of Phase 9's scope).
+untested here - out of Phase 9's scope).
 """
 import pytest
 

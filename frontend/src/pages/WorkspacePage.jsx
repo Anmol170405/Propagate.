@@ -1470,7 +1470,7 @@ function ExplanationBlock({ result, showToast }) {
       setRetried(true);
       showToast("Explanation retry queued.", "success");
     } catch (err) {
-      const msg = err instanceof ApiError ? err.message : "Retry failed — try again.";
+      const msg = err instanceof ApiError ? err.message : "Retry failed - try again.";
       setRetryError(msg);
       showToast(msg, "error");
     } finally {

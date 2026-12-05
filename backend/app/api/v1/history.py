@@ -1,4 +1,4 @@
-"""/api/v1/history — PRD §4.7."""
+"""/api/v1/history - PRD §4.7."""
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 

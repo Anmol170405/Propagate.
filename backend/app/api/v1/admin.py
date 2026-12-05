@@ -1,6 +1,6 @@
-"""/api/v1/admin/* — Phase 8, Architecture.md §5.
+"""/api/v1/admin/* - Phase 8, Architecture.md §5.
 
-    GET /api/v1/admin/analyses/{id}/metadata — RBAC-gated: dataset_version,
+    GET /api/v1/admin/analyses/{id}/metadata - RBAC-gated: dataset_version,
     model config, eval info (exact wording, Architecture.md §5)
 
 RBAC-gated via the existing require_role dependency (Phase 1)."""
@@ -24,7 +24,7 @@ def get_model_status(
     _user: User = Depends(require_role("admin", "research")),
 ) -> dict:
     """Deeper model/version transparency reserved for admin/research
-    (PRD §4.2/Batch C) — regular users only ever see the fields
+    (PRD §4.2/Batch C) - regular users only ever see the fields
     already exposed on AnalysisResultResponse."""
     return {
         "active_model_version": settings.ACTIVE_MODEL_VERSION or None,
@@ -43,7 +43,7 @@ def get_analysis_metadata(
     _user: User = Depends(require_role("admin", "research")),
 ) -> dict:
     """Exact route/response contract from Architecture.md §5: dataset_version,
-    model config, eval info — not raw research artifacts (that
+    model config, eval info - not raw research artifacts (that
     restriction belongs to /research/evaluation-summary, this route's
     job is per-analysis admin transparency)."""
     analysis = db.get(Analysis, analysis_id)

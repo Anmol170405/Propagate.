@@ -52,7 +52,7 @@ def test_txt_with_null_bytes_rejected_as_malformed():
 
 def test_wrong_mime_and_oversized_upload_rejected_before_any_parsing():
     """Exit-gate case: 'oversized/wrong-MIME uploads rejected before
-    parsing' — assert with a payload that would also fail to parse if
+    parsing' - assert with a payload that would also fail to parse if
     it reached a parser, to confirm validation short-circuits first."""
     from app.core.config import get_settings
 

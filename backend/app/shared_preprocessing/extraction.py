@@ -5,7 +5,7 @@ no extraction step (it already is text) and is handled directly in
 pipeline.py.
 
 Rules.md §6: file extraction functions here are only ever called after
-file_validation.validate_upload() has already accepted the bytes —
+file_validation.validate_upload() has already accepted the bytes -
 this module does not re-validate.
 """
 import io
@@ -28,7 +28,7 @@ _PLAIN_TEXT_CONTENT_TYPES = ("text/plain",)
 
 def extract_html_text(body: bytes, content_type: str) -> str:
     """Extracts article text from a fetched URL response. content_type
-    is the response's Content-Type header (as returned by url_fetch) —
+    is the response's Content-Type header (as returned by url_fetch) -
     checked before trafilatura ever touches the body."""
     mime = content_type.split(";")[0].strip().lower()
     if mime not in _HTML_CONTENT_TYPES + _PLAIN_TEXT_CONTENT_TYPES:
@@ -73,7 +73,7 @@ def extract_pdf_text(content: bytes) -> str:
     modes for malformed PDFs are not fully enumerable in advance
     (corrupt xref tables, truncated streams, etc. surface as a mix of
     pypdf's own errors and stdlib ValueError/TypeError/IndexError from
-    its internal parsing) — caught broadly here, at this single
+    its internal parsing) - caught broadly here, at this single
     boundary, and converted to MalformedFile rather than left to crash
     the caller. This is the parsing step; structural validation
     already happened in file_validation before this function is ever

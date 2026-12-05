@@ -1,7 +1,7 @@
 """
 Text canonicalization and content_hash.
 
-APPROVED NORMALIZATION RULE (applied in this exact order — this is the
+APPROVED NORMALIZATION RULE (applied in this exact order - this is the
 spec, not a summary of it):
 
   1. Typographic normalization:
@@ -10,26 +10,26 @@ spec, not a summary of it):
           double-quote family (U+201C U+201D U+201E U+201F U+2033) -> "
        b. Em dash, en dash, horizontal bar, minus sign
           (U+2014 U+2013 U+2015 U+2212) -> '-' (consistent single form)
-       c. Any Unicode "space separator" character (category Zs — this
+       c. Any Unicode "space separator" character (category Zs - this
           includes the ordinary ASCII space as well as non-breaking
           space U+00A0 and the other unusual space-width characters
           such as U+2000-U+200A, U+202F, U+205F, U+3000) -> a regular
           ASCII space ' '
-  2. Unicode NFC normalization (unicodedata.normalize("NFC", text)) —
+  2. Unicode NFC normalization (unicodedata.normalize("NFC", text)) -
      applied AFTER step 1, so the ASCII characters step 1 just produced
      are the ones NFC folds equivalent representations toward.
   3. Whitespace collapsing: any run of one or more whitespace
-     characters (space, tab, newline, etc. — regex \\s+) collapses to
+     characters (space, tab, newline, etc. - regex \\s+) collapses to
      a single ASCII space.
   4. Leading/trailing whitespace stripped.
 
 No case folding at any step (explicitly out of scope per the approved
-plan) — "Apple" and "apple" normalize to different text and therefore
+plan) - "Apple" and "apple" normalize to different text and therefore
 hash differently.
 
 content_hash is the SHA-256 hex digest of the canonicalized text,
 UTF-8 encoded. input_type is never part of the hash (Architecture.md
-§4) — only the canonical text itself.
+§4) - only the canonical text itself.
 """
 import hashlib
 import re
@@ -73,7 +73,7 @@ def canonicalize(text: str) -> str:
 
 def compute_content_hash(canonical_text: str) -> str:
     """SHA-256 hex digest of already-canonicalized text. Callers must
-    pass text that has already been through canonicalize() — this
+    pass text that has already been through canonicalize() - this
     function does not re-normalize, so it can be unit-tested against
     the hash independently of the normalization step."""
     return hashlib.sha256(canonical_text.encode("utf-8")).hexdigest()

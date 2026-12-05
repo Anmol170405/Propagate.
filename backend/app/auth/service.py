@@ -2,11 +2,11 @@
 Auth service layer.
 
 Rules.md §2: only Analysis Orchestration may call other modules
-directly — but Auth is the one module that IS reached directly from
+directly - but Auth is the one module that IS reached directly from
 the API layer for its own endpoints (Architecture.md §5 registers
 /api/v1/auth/* directly). This module never imports from
 analysis_orchestration, ml_inference, graph_processor, llm_adapter,
-or shared_preprocessing — it has no reason to.
+or shared_preprocessing - it has no reason to.
 
 Framework-agnostic on purpose: no FastAPI imports here, so these
 functions are unit-testable without spinning up the app (Rules.md
@@ -41,13 +41,13 @@ _FAILED_LOGIN_KIND_PREFIX = "failed_login:"
 # Timing side-channel fix (found in adversarial review): `verify_password`
 # takes ~tens of ms (Argon2id is deliberately slow). The original code
 # only called it when a user row existed, via short-circuit `or`
-# evaluation — meaning a request for a nonexistent email returned
+# evaluation - meaning a request for a nonexistent email returned
 # measurably faster than one for a real email with a wrong password.
 # The response body was already enumeration-safe (identical message),
 # but timing alone would still leak which case happened. This dummy
 # hash is verified against on every "no real user to check" path so
 # every rejection path costs the same Argon2id work, computed once at
-# import time (it's a fixed decoy, not a secret — no need to be
+# import time (it's a fixed decoy, not a secret - no need to be
 # request-specific or random).
 _DUMMY_HASH_FOR_TIMING_EQUALIZATION = hash_password(
     "propagate-timing-equalization-decoy-password"
@@ -61,7 +61,7 @@ def _now() -> datetime:
 def _failed_login_kind(email: str) -> str:
     # Keyed by a hash of the email (not the plaintext user_id FK) so
     # throttling behaves identically whether or not the account
-    # exists — an attacker can't use "does throttling ever kick in"
+    # exists - an attacker can't use "does throttling ever kick in"
     # as an account-enumeration oracle. See implementation report:
     # flagged as a judgment call, rate_limit_events has no dedicated
     # identifier column, so the existing `kind` text field is reused
@@ -74,7 +74,7 @@ def _failed_login_kind(email: str) -> str:
 
 def signup(db: Session, *, email: str, display_name: str, password: str) -> None:
     """Always succeeds from the caller's point of view (enumeration-
-    safe, Master Build Batch P — applies to signup as well as reset).
+    safe, Master Build Batch P - applies to signup as well as reset).
     If the email is already registered, this is a silent no-op: no
     duplicate account, no signal to the caller either way."""
     existing = db.execute(select(User).where(User.email == email)).scalar_one_or_none()
@@ -100,7 +100,7 @@ def _check_throttle(db: Session, settings: Settings, email: str) -> None:
     # Opportunistic cleanup: delete this key's own expired rows on
     # every check, so a key that's throttled and then abandoned
     # doesn't sit in the table forever. This does NOT bound total
-    # table growth across every distinct attempted email — that needs
+    # table growth across every distinct attempted email - that needs
     # a periodic sweep job, which has no infrastructure yet (no
     # scheduler exists before Phase 5/6's job infra). Flagged as a
     # deferred requirement, not silently solved.
@@ -142,13 +142,13 @@ def login(
 ) -> tuple[User, str, datetime]:
     """Returns (user, raw_session_token, expires_at). Raises
     AccountThrottled or InvalidCredentials (the same exception for
-    'no such user' and 'wrong password' — enumeration-safe)."""
+    'no such user' and 'wrong password' - enumeration-safe)."""
     _check_throttle(db, settings, email)
 
     user = db.execute(select(User).where(User.email == email)).scalar_one_or_none()
 
     # Always perform exactly one Argon2id verification, regardless of
-    # which rejection case applies — see the module-level comment on
+    # which rejection case applies - see the module-level comment on
     # _DUMMY_HASH_FOR_TIMING_EQUALIZATION. Without this, "no such
     # user" and "wrong password" are distinguishable by response time
     # even though the response body is identical.
@@ -304,7 +304,7 @@ def confirm_password_reset(db: Session, *, raw_token: str, new_password: str) ->
     token_row.used_at = _now()
     db.commit()
 
-    # A password reset is a credible signal of compromise/recovery —
+    # A password reset is a credible signal of compromise/recovery -
     # invalidate existing sessions so a stolen session cookie doesn't
     # survive the reset. Not explicitly stated in PRD, but follows
     # directly from Batch B's "explicit ... session invalidation"
@@ -326,7 +326,7 @@ def delete_account(db: Session, user: User) -> None:
     # update accompanying this change, which documents this as the
     # actual Phase 1 design rather than leaving the two silently
     # apart). Sessions are handled above via revocation. Outstanding
-    # password_reset_tokens were previously left untouched — harmless
+    # password_reset_tokens were previously left untouched - harmless
     # in practice because confirm_password_reset already checks
     # deleted_at, but an unused, unexpired token for a deleted account
     # sitting in the table serves no purpose. Deleted explicitly here

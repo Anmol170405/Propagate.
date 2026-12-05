@@ -1,4 +1,4 @@
-"""/api/v1/analyses/* — Phase 5 (Architecture.md §5)."""
+"""/api/v1/analyses/* - Phase 5 (Architecture.md §5)."""
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
@@ -216,7 +216,7 @@ def retry_explanation(
     user: User = Depends(get_current_user),
 ) -> MessageResponse:
     """PRD §5: "LLM failure or timeout degrades to a visible
-    'explanation unavailable — retry' state" -- this is the retry
+    'explanation unavailable - retry' state" -- this is the retry
     action that state implies. Reuses the existing
     should_regenerate_explanation policy and enqueue_explanation job
     (Phase 6) unchanged; only re-enqueues, never re-runs the

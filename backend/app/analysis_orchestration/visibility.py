@@ -1,5 +1,5 @@
 """
-Visibility-promotion policy — Architecture.md §6.1, Phases.md Phase 5.
+Visibility-promotion policy - Architecture.md §6.1, Phases.md Phase 5.
 
 Pure function, no DB/IO. Default private on any ambiguity. Thresholds
 are config-tunable (Architecture §12) but the shape of the rule itself
@@ -19,7 +19,7 @@ _PHONE_PATTERN = re.compile(r"\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b")
 
 def is_publicly_fetchable(source_url: str | None) -> bool:
     """A URL submission is only eligible for shared visibility if it
-    has a real, recorded public source — conservative by construction,
+    has a real, recorded public source - conservative by construction,
     since Analysis Orchestration has no independent way to verify a
     URL was genuinely publicly reachable beyond having fetched it."""
     return bool(source_url)

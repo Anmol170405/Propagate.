@@ -1,5 +1,5 @@
 """
-sessions table — Architecture.md §4.
+sessions table - Architecture.md §4.
 
 Class named AuthSession (not Session) to avoid colliding with
 sqlalchemy.orm.Session; the DB table name itself remains "sessions"

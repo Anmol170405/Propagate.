@@ -1,5 +1,5 @@
 """
-password_reset_tokens table — Architecture.md §4.
+password_reset_tokens table - Architecture.md §4.
 """
 import uuid
 from datetime import datetime

@@ -45,7 +45,7 @@ def test_extract_pdf_text_happy_path():
 
 def test_extract_pdf_text_rejects_corrupt_pdf_that_passed_magic_byte_check():
     # Has the %PDF- header (so file_validation would accept it) but is
-    # truncated/corrupt beyond that — must be caught here, not crash.
+    # truncated/corrupt beyond that - must be caught here, not crash.
     corrupt = b"%PDF-1.4\n%garbage not a real pdf structure at all"
     with pytest.raises(MalformedFile):
         extract_pdf_text(corrupt)

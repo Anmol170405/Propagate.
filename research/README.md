@@ -1,4 +1,4 @@
-# Propagate — Phase 3 Research Pipeline
+# Propagate - Phase 3 Research Pipeline
 
 Implements Architecture.md §9's research environment: dataset acquisition,
 baselines, the dual-layer GNN, training/checkpointing, and evaluation.
@@ -10,14 +10,14 @@ categories it falls into:
 
 1. **Executed and tested for real in this sandbox.** torch, torch_geometric,
    and sentence-transformers are genuinely installed here (confirmed by
-   direct execution, not assumed) — real tensor ops, real RGCNConv message
+   direct execution, not assumed) - real tensor ops, real RGCNConv message
    passing, real forward/backward passes, real optimizer steps, real
    checkpoint writes to disk. All of this runs against **synthetic data**
-   shaped to match UPFD's documented/verified structure — not real UPFD data.
+   shaped to match UPFD's documented/verified structure - not real UPFD data.
 2. **Structurally validated only.** Code that is syntactically correct and
    has been reviewed against documented assumptions, but has not itself
    been executed (this category has shrunk a lot since torch turned out to
-   be available — check each module's docstring for what's actually left
+   be available - check each module's docstring for what's actually left
    here).
 3. **Blocked by this sandbox's network egress**, confirmed by direct
    attempts, not inferred: downloading real UPFD data (Google Drive) and
@@ -26,22 +26,22 @@ categories it falls into:
    called out explicitly (`data/upfd_loader.py`, `encoders/content_encoder.py`).
 
 **202/202 tests pass. Ruff clean.** But "tests pass" only means what the
-tests actually check — for the torch-dependent modules, that's "runs
+tests actually check - for the torch-dependent modules, that's "runs
 correctly on synthetic data shaped like the real thing," not "has been
 validated against real UPFD data" or "produces a useful classifier." Both
 of those require an environment with working access to Google Drive and
-HuggingFace — Colab or Kaggle, per Decision 4.
+HuggingFace - Colab or Kaggle, per Decision 4.
 
 ## Two real bugs ML-integrity testing caught
 
-Both fixed, not papered over — see git history / the Phase 3 report for
+Both fixed, not papered over - see git history / the Phase 3 report for
 detail:
 
 1. `graph/build_graph.py`'s `add_relation_types()` didn't validate that a
    graph's label was 0/1. Fixed: raises `ValueError` on anything else.
 2. `train/trainer.py`'s `train_dual_layer_gnn()` originally took a
    pre-built model, which meant `torch.manual_seed()` ran *after* the
-   model's weights were already randomly initialized — so "reproducible"
+   model's weights were already randomly initialized - so "reproducible"
    runs with the same seed produced different results. Fixed: it now
    takes a `model_factory` callable, guaranteeing the seed is set before
    any weights are created.
@@ -80,7 +80,7 @@ tests/ml_integrity/        # Architecture.md §10's "ML integrity" test level
   are `inherited_share`. This is UPFD's own documented edge-construction
   semantics, not an invented split.
 - **Root/leaf feature-width consistency**: UPFD gives every node (root
-  included) the same feature width per feature type — structurally
+  included) the same feature width per feature type - structurally
   inferred from the loader's one-npz-per-feature-type design, not
   confirmed by inspecting real tensor values (blocked). `feature: bert` is
   the default, specifically to avoid the unresolved ambiguity around what
@@ -90,10 +90,10 @@ tests/ml_integrity/        # Architecture.md §10's "ML integrity" test level
   against the paper's published per-domain fake/real counts
   (`assert_label_polarity_plausible`), not trusted blindly.
 - **Early-detection curves are a structural (BFS-order) approximation**,
-  not literal wall-clock time — UPFD's public release doesn't retain
+  not literal wall-clock time - UPFD's public release doesn't retain
   per-node timestamps. Every artifact this produces must be labeled as
   such wherever reported.
-- **No train/test re-splitting** — UPFD's own `train_idx`/`val_idx`/
+- **No train/test re-splitting** - UPFD's own `train_idx`/`val_idx`/
   `test_idx` are used as-is, matching the literature's benchmark protocol
   (Decision 1). Verified by `tests/ml_integrity/test_integrity.py`'s
   `test_upfd_official_splits_are_used_not_resplit`, which statically checks
@@ -104,9 +104,9 @@ tests/ml_integrity/        # Architecture.md §10's "ML integrity" test level
 - Real UPFD tensors (shape, actual label polarity, actual feature values)
 - Real pretrained encoder output (sentence-transformers weight download)
 - Multi-epoch convergence / actual model quality on real data
-- GPU execution (no CUDA here — code is device-agnostic by construction,
+- GPU execution (no CUDA here - code is device-agnostic by construction,
   untested on CUDA)
 
-All of the above require an environment with real internet access —
-Colab or Kaggle, per Decision 4 — and should be the first thing verified
+All of the above require an environment with real internet access -
+Colab or Kaggle, per Decision 4 - and should be the first thing verified
 there, before trusting any reported metric as real.

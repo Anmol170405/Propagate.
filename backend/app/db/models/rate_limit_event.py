@@ -1,5 +1,5 @@
 """
-rate_limit_events table — Architecture.md §4.
+rate_limit_events table - Architecture.md §4.
 
 Optional PostgreSQL backstop; Redis (Architecture.md §6.6) is the
 primary rate-limiting mechanism, wired in Phase 5/6. This table exists

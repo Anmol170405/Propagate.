@@ -10,7 +10,7 @@ TextEncoderMLPBaseline is written to the same interface but depends on
 `sentence-transformers` + `torch` for its encoder step, neither of
 which could be installed in this sandbox (see the Phase 3 report for
 why). Its code is complete and reviewed, but it has NOT been executed
-here — do not treat it as verified the way the two sklearn baselines
+here - do not treat it as verified the way the two sklearn baselines
 are. It should be exercised for real the first time this pipeline
 runs somewhere with those packages installed (Colab/Kaggle, per
 Decision 4), before being relied on.

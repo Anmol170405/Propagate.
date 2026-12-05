@@ -3,7 +3,7 @@ Application configuration.
 
 Source of truth for env-driven settings. Nothing here invents new
 config surface beyond what Phase 0 needs: DB connectivity, Redis
-connectivity (provisioned but not yet consumed by app code — see
+connectivity (provisioned but not yet consumed by app code - see
 PHASE0_SETUP.md), and CORS origins (Architecture.md §8).
 """
 from functools import lru_cache
@@ -42,7 +42,7 @@ class Settings(BaseSettings):
         return v
 
     # Provisioned per Architecture.md §1/§3 (Redis: cache, rate limit,
-    # jobs). Not consumed by any application code path yet — first
+    # jobs). Not consumed by any application code path yet - first
     # real usage arrives in Phase 5/6 (rate limiting, job queue,
     # explanation caching). Kept here now only so the setting exists
     # once and doesn't get re-invented later.
@@ -63,7 +63,7 @@ class Settings(BaseSettings):
     def cors_origins_list(self) -> list[str]:
         return [o.strip() for o in self.CORS_ALLOWED_ORIGINS.split(",") if o.strip()]
 
-    # --- Phase 1 (Auth) settings — PRD Batch B / Architecture.md §4/§6 ---
+    # --- Phase 1 (Auth) settings - PRD Batch B / Architecture.md §4/§6 ---
 
     # Server-managed session lifetime. Not numerically pinned by PRD/
     # Architecture beyond "deferred to Architecture.md"; these are the
@@ -81,22 +81,22 @@ class Settings(BaseSettings):
     # PRD Batch B: password reset tokens are short-lived, single-use.
     PASSWORD_RESET_TTL_MINUTES: int = 30
 
-    # Public origin the frontend SPA is served from — needed to build
+    # Public origin the frontend SPA is served from - needed to build
     # any link the backend sends a user (currently: the password-reset
     # link). Bug found in audit: the reset endpoint was building this
     # link from the *backend's own* request.base_url, which pointed
     # the link at the API host (e.g. the Render backend), not the SPA
     # (Netlify). Distinct from CORS_ALLOWED_ORIGINS, which is a list
-    # for the CORS middleware — this is a single value for constructing
+    # for the CORS middleware - this is a single value for constructing
     # outbound links.
     FRONTEND_BASE_URL: str = "http://localhost:5173"
 
-    # --- Phase 2 (Shared Preprocessing) settings — Architecture.md §4/§6.7/§8,
+    # --- Phase 2 (Shared Preprocessing) settings - Architecture.md §4/§6.7/§8,
     # Rules.md §4/§6 ---
 
     # Rules.md §4: any code change to preprocessing logic bumps this. Not yet
     # persisted anywhere (analyses.preprocessing_version is written by Analysis
-    # Orchestration in Phase 5) — defined here now so the string exists once,
+    # Orchestration in Phase 5) - defined here now so the string exists once,
     # in the module that owns the logic it versions, before it's needed.
     PREPROCESSING_VERSION: str = "1.0.0"
 
@@ -111,7 +111,7 @@ class Settings(BaseSettings):
     PREPROCESSING_URL_FETCH_MAX_REDIRECTS: int = 5
 
     # Cap on bytes read from a fetched URL response body, enforced while
-    # streaming (not after buffering the whole thing) — a basic guard against
+    # streaming (not after buffering the whole thing) - a basic guard against
     # a malicious/misbehaving host sending an unbounded response.
     PREPROCESSING_URL_FETCH_MAX_BYTES: int = 10 * 1024 * 1024
 
@@ -120,7 +120,7 @@ class Settings(BaseSettings):
     # an enormous amount of extracted text.
     PREPROCESSING_MAX_EXTRACTED_TEXT_CHARS: int = 2_000_000
 
-    # --- Phase 5 (Analysis Orchestration) — Architecture.md §4/§6.1/§6.2/§6.3/§6.6 ---
+    # --- Phase 5 (Analysis Orchestration) - Architecture.md §4/§6.1/§6.2/§6.3/§6.6 ---
 
     GRAPH_CONSTRUCTION_VERSION: str = "2.0.0"
 
@@ -130,7 +130,7 @@ class Settings(BaseSettings):
     # blueprint, adopted as the lower-disruption default: an
     # independently-versioned app-config value, analogous to
     # PREPROCESSING_VERSION, bumped whenever confidence-band
-    # thresholding logic changes — zero changes to frozen Phase 3/4
+    # thresholding logic changes - zero changes to frozen Phase 3/4
     # code. Flagged for final confirmation, not silently decided.
     CALIBRATION_VERSION: str = "uncalibrated-1.0.0"
 
@@ -163,7 +163,7 @@ class Settings(BaseSettings):
     VISIBILITY_PERSONAL_MARKER_FIRST_PERSON_DENSITY: float = 0.02
     VISIBILITY_PERSONAL_MARKER_MIN_WORDS_FOR_CHECK: int = 20
 
-    # --- Phase 6 (LLM Explanation Layer) — Architecture.md §3/§6.4/§6.6 ---
+    # --- Phase 6 (LLM Explanation Layer) - Architecture.md §3/§6.4/§6.6 ---
 
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL_NAME: str = "gemini-2.0-flash"

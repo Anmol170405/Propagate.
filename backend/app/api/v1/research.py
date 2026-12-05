@@ -1,4 +1,4 @@
-"""/api/v1/research/* — Architecture.md §5, Phases.md Phase 8.
+"""/api/v1/research/* - Architecture.md §5, Phases.md Phase 8.
 RBAC-gated, reuses the existing require_role dependency (Phase 1)."""
 from fastapi import APIRouter, Depends
 
@@ -16,7 +16,7 @@ def get_evaluation_summary(
 ) -> dict:
     """Aggregate metrics only, never raw research artifacts
     (Architecture.md §5's own restriction on this route). No real
-    trained model/evaluation exists yet (Blocker 2) — this reports
+    trained model/evaluation exists yet (Blocker 2) - this reports
     that plainly rather than fabricating metrics, following the same
     honesty pattern as Phase 5/6's other unresolved-dependency paths
     (graph_features.py, NoAPIKeyConfiguredProvider)."""

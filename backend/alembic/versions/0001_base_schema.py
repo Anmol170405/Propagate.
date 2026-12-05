@@ -1,4 +1,4 @@
-"""base schema — users, sessions, password_reset_tokens, analyses,
+"""base schema - users, sessions, password_reset_tokens, analyses,
 analysis_references, rate_limit_events (Architecture.md §4)
 
 Revision ID: 0001
@@ -178,7 +178,7 @@ def downgrade() -> None:
     op.drop_table("password_reset_tokens")
     op.drop_table("sessions")
     op.drop_table("users")
-    # Intentionally not dropping the citext extension — Rules.md §3.4
+    # Intentionally not dropping the citext extension - Rules.md §3.4
     # "every migration is reversible" is satisfied at the schema level;
     # dropping a shared extension on downgrade risks breaking other
     # objects that may depend on it and is not required for reversibility

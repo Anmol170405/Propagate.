@@ -1,50 +1,47 @@
-# Deploy: GitHub, then Render (backend), then Netlify (frontend)
+# Deploy: GitHub, then Hugging Face Space (backend), then Netlify (frontend)
 
-Netlify serves only the React frontend. The backend (FastAPI, Postgres, Redis, torch) runs on Render.
-Netlify proxies `/api/*` to Render, so the browser sees one domain and the SameSite=Lax login cookie works.
+Netlify serves only the React frontend. The backend (FastAPI, Postgres, Redis, torch) runs in a free
+Hugging Face Space (Docker). Netlify proxies `/api/*` to the Space, so the browser sees one domain and
+the SameSite=Lax login cookie works.
 
-## 0. Extract
-Extract the zip into a NEW empty folder: C:\Users\rai67\Downloads\propagate
-`dir C:\Users\rai67\Downloads\propagate` must list backend, frontend, netlify.toml, render.yaml.
+Free-tier limits: the Space sleeps after about 48 hours without visits (first request wakes it, which
+takes a minute or two), and the database lives inside the container, so accounts and history are
+erased whenever the Space restarts. Fine for a demo, not for real users.
 
-## 1. GitHub
-1. On github.com, create a new EMPTY repository (no README, no .gitignore), e.g. `propagate`.
-2. In PowerShell:
+## 1. Push the code to GitHub (do this first, the Space pulls from it)
+From C:\Users\rai67\Downloads\propagate_deploy :
 ```
-cd C:\Users\rai67\Downloads\propagate
-git init
 git add .
 git status
-```
-Check that `.env` and `venv` do NOT appear in the list. Then:
-```
-git commit -m "Propagate: deployable version"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/propagate.git
-git push -u origin main
+git commit -m "Add Hugging Face deploy files, remove em dashes"
+git push
 ```
 
-## 2. Render (backend)
-1. render.com, New, Blueprint, connect the GitHub repo. It reads render.yaml and creates the API, Postgres and Redis.
-2. When asked for FRONTEND_BASE_URL and CORS_ALLOWED_ORIGINS, enter any https URL for now (you will update them in step 4).
-3. Wait for the deploy. Open https://YOUR-SERVICE.onrender.com/api/v1/health . Expected: {"status":"ok"}
-Note: the "starter" plan is paid. The free plan has 512 MB RAM, which torch will probably exceed. Free Postgres expires after 30 days.
+## 2. Hugging Face Space (backend)
+1. Sign up free at huggingface.co.
+2. New Space. Name: propagate-api. SDK: Docker, template: Blank. Hardware: CPU basic (free). Visibility: Public.
+3. In the Space, open Files, then Add file, Create a new file. Create two files:
+   - `Dockerfile`: paste the content of deploy/hf/space/Dockerfile
+   - `README.md`: replace the default content with deploy/hf/space/README.md
+4. Settings, Variables and secrets. Add variables FRONTEND_BASE_URL and CORS_ALLOWED_ORIGINS, both set to your
+   Netlify URL (https://your-site.netlify.app). Optional secret: GEMINI_API_KEY.
+5. Wait for the build (about 10 to 20 minutes, torch is large). Then open
+   https://YOUR-HF-USERNAME-propagate-api.hf.space/api/v1/health . Expected: {"status":"ok"}
+If the build fails at `git clone`, rename the GitHub repo to `propagate` (Settings) and update the URL in the Dockerfile.
 
 ## 3. Netlify (frontend)
-1. Edit netlify.toml: replace YOUR-RENDER-SERVICE with your Render hostname. Commit and push:
+Edit netlify.toml: replace YOUR-HF-USERNAME-propagate-api with your real Space hostname. Then:
 ```
 git add netlify.toml
 git commit -m "Set backend URL"
 git push
 ```
-2. netlify.com, Add new site, Import an existing project, GitHub, pick the repo. Settings come from netlify.toml. Deploy.
+Netlify rebuilds automatically.
 
-## 4. Connect them
-In Render, open the API service, Environment, and set FRONTEND_BASE_URL and CORS_ALLOWED_ORIGINS to your Netlify URL (https://your-site.netlify.app). Save; it redeploys.
-
-## 5. Test
-Open the Netlify URL, sign up, log in, run an analysis.
+## 4. Test
+Open the Netlify URL, sign up, log in, run an analysis. If the Space was asleep, wait a minute and retry.
 
 ## Known limits
-- Password-reset emails are not sent in production (no email provider is configured).
-- Optional: add GEMINI_API_KEY in Render for real LLM explanations.
+- Password-reset emails are not sent (no email provider is configured).
+- Optional: GEMINI_API_KEY for real LLM explanations.
+- render.yaml is an alternative paid setup (Render) and is not needed for the Hugging Face route.

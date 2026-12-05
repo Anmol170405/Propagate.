@@ -1,4 +1,4 @@
-"""Builds the EvidencePayload the LLM Adapter receives — the single
+"""Builds the EvidencePayload the LLM Adapter receives - the single
 place pipeline output gets translated into LLM input, so there's
 exactly one seam to audit for evidence leakage (Rules.md §1 Rule 5)."""
 from __future__ import annotations

@@ -8,7 +8,7 @@
 #
 # Every version below is pinned to exactly what was installed and used
 # to produce the 202/202 passing test run and the live torch/PyG/
-# sentence-transformers execution documented in research/README.md —
+# sentence-transformers execution documented in research/README.md -
 # not a guess, not "latest at time of writing".
 #
 # Installed from plain PyPI (this environment has no route to

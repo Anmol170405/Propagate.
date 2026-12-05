@@ -2,14 +2,14 @@
 Shared Preprocessing module.
 
 Responsibility (Architecture.md §2): a single codebase with two entry
-points — offline (research dataset pipeline) and online (live
-submission pipeline) — so preprocessing logic never drifts between
+points - offline (research dataset pipeline) and online (live
+submission pipeline) - so preprocessing logic never drifts between
 training and inference (Rules.md §2).
 
 Phase 2 scope (Phases.md): content_hash canonicalization, and
 extraction from the three input types (pasted text, URL, .txt/.pdf
 upload) that feed either entry point. No DB writes, no submission
-endpoint, no ML-facing code yet — those are later phases' scope.
+endpoint, no ML-facing code yet - those are later phases' scope.
 
 Public API:
     preprocess_pasted_text(raw_text) -> PreprocessedContent
