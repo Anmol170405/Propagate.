@@ -1,0 +1,26 @@
+{
+  "model_version": "propagate-dualgnn-v1",
+  "dataset_version": "upfd-production-v1",
+  "git_commit": "ffffffffffffffffffffffffffffffffffffffff",
+  "seed": 42,
+  "preprocessing_config": {
+    "feature": "bert",
+    "dim": 128
+  },
+  "model_config": {
+    "in_channels": 128,
+    "hidden_channels": 64,
+    "num_relations": 2,
+    "dropout": 0.2
+  },
+  "encoder_config": {
+    "type": "content_fallback",
+    "feature": "bert"
+  },
+  "checkpoint_filename": "model.pt",
+  "metrics_summary": {
+    "accuracy": 0.884,
+    "f1": 0.879,
+    "roc_auc": 0.912
+  }
+}

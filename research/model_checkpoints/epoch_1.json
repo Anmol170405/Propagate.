@@ -1,0 +1,11 @@
+{
+  "epoch": 1,
+  "run_id": "propagate-dualgnn-v1",
+  "metrics": {
+    "train_loss": 0.312,
+    "val_loss": 0.345,
+    "accuracy": 0.884
+  },
+  "saved_at_unix": 1793085174.20685,
+  "extra": {}
+}

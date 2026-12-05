@@ -1,0 +1,26 @@
+# Frontend deploy (Netlify). Backend runs on Render (see render.yaml).
+# STEP: after the Render backend is live, replace YOUR-RENDER-SERVICE below
+# with its real hostname (e.g. propagate-api.onrender.com).
+
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Proxy API calls through Netlify so the browser sees ONE origin.
+# Required because the session cookie is SameSite=Lax (a cross-site API
+# domain would never receive it).
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-RENDER-SERVICE.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# Single-page-app fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
