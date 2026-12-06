@@ -20,22 +20,35 @@ This repository is a working software system. It is not yet a validated classifi
 
 ### Interface
 
-![Login](docs/screenshots/01-login.png)
-![Input article](docs/screenshots/02-input-article.png)
-![Workspace, light mode](docs/screenshots/03-workspace-light.png)
-![Workspace, dark mode](docs/screenshots/04-workspace-dark.png)
+<p align="center">
+  <img src="docs/screenshots/01-login.png" width="49%" alt="Login" />
+  <img src="docs/screenshots/03-workspace-light.png" width="49%" alt="Workspace, light mode" />
+</p>
+<p align="center"><sub>Login (left) and the workspace in light mode (right)</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/04-workspace-dark.png" width="49%" alt="Workspace, dark mode" />
+  <img src="docs/screenshots/02-input-article.png" width="49%" alt="Input article" />
+</p>
+<p align="center"><sub>Workspace in dark mode (left) and the article input screen (right)</sub></p>
 
 ### Results
 
-Fake verdict (test passage with sensational language):
+**Fake verdict** for a passage with sensational language:
 
-![Fake prediction](docs/screenshots/05-fake-prediction.png)
-![Fake prediction cascade graph](docs/screenshots/06-fake-graph.png)
+<p align="center">
+  <img src="docs/screenshots/05-fake-prediction.png" width="49%" alt="Fake prediction" />
+  <img src="docs/screenshots/06-fake-graph.png" width="49%" alt="Fake prediction cascade graph" />
+</p>
+<p align="center"><sub>Verdict and explanation (left) and the cascade graph (right)</sub></p>
 
-Real verdict (test passage with attributed, sourced reporting):
+**Real verdict** for a passage with attributed, sourced reporting:
 
-![Real prediction](docs/screenshots/07-real-prediction.png)
-![Real prediction cascade graph](docs/screenshots/08-real-graph.png)
+<p align="center">
+  <img src="docs/screenshots/07-real-prediction.png" width="49%" alt="Real prediction" />
+  <img src="docs/screenshots/08-real-graph.png" width="49%" alt="Real prediction cascade graph" />
+</p>
+<p align="center"><sub>Verdict and explanation (left) and the cascade graph (right)</sub></p>
 
 These screenshots come from the local development setup. The graphs are synthesised from fixed templates, not observed cascades (see Known limitations).
 
